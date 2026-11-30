@@ -85,3 +85,25 @@ def test_tc03_event_missing_fields_is_rejected_or_partial():
     ]
     assert results[5]["alert"]["sid"] == 3000006
     assert results[5]["alert"]["flow_id"] is None
+
+
+def test_tc04_alerts_below_min_severity_are_filtered():
+    data = read_input("TC04")
+    manager = AlertManager(load_config(overrides=data["config_overrides"]))
+
+    results = [manager.process(event) for event in data["detection_events"]]
+    write_output("TC04", {"min_severity": "HIGH", "results": results})
+
+    assert [result["status"] for result in results] == [
+        "created", "created", "filtered", "filtered",
+    ]
+    assert [result["alert"]["severity"] for result in results[:2]] == ["CRITICAL", "HIGH"]
+    assert results[2]["reason"] == "severity MEDIUM is below minimum HIGH"
+    assert results[3]["reason"] == "severity LOW is below minimum HIGH"
+    assert all("alert" not in result for result in results[2:])
+    # default config keeps everything (min_severity LOW)
+    default_manager = AlertManager(load_config())
+    assert all(
+        default_manager.process(event)["status"] == "created"
+        for event in data["detection_events"]
+    )

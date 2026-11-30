@@ -1,0 +1,61 @@
+{
+  "min_severity": "HIGH",
+  "results": [
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "A7a15e083aa5d4a1ba01664363c4771fc",
+        "timestamp": "2026-11-02T12:00:00Z",
+        "sid": 4000001,
+        "rev": null,
+        "msg": "Critical event",
+        "priority": 1,
+        "severity": "CRITICAL",
+        "classtype": null,
+        "src_ip": "10.0.0.1",
+        "src_port": 1111,
+        "dst_ip": "192.168.1.10",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F1",
+        "first_seen": "2026-11-02T12:00:00Z",
+        "last_seen": "2026-11-02T12:00:00Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "Aa0f93ef0b49d4f1b804c67a5684af986",
+        "timestamp": "2026-11-02T12:00:01Z",
+        "sid": 4000002,
+        "rev": null,
+        "msg": "High event",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": null,
+        "src_ip": "10.0.0.2",
+        "src_port": 2222,
+        "dst_ip": "192.168.1.10",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F2",
+        "first_seen": "2026-11-02T12:00:01Z",
+        "last_seen": "2026-11-02T12:00:01Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "filtered",
+      "reason": "severity MEDIUM is below minimum HIGH",
+      "sid": 4000003
+    },
+    {
+      "status": "filtered",
+      "reason": "severity LOW is below minimum HIGH",
+      "sid": 4000004
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from src.alert.config import load_config
+from src.alert.config import SEVERITY_LEVELS, load_config
 
 
 REQUIRED_FIELDS = ("timestamp", "sid", "src_ip", "dst_ip", "protocol")
@@ -27,6 +27,10 @@ class AlertManager:
             alert = self.create_alert(event)
         except (TypeError, ValueError, OverflowError, OSError) as error:
             return {"status": "rejected", "reason": f"invalid field value: {error}"}
+
+        filter_reason = self.filter_reason(alert)
+        if filter_reason:
+            return {"status": "filtered", "reason": filter_reason, "sid": alert["sid"]}
 
         missing_optional = [field for field in OPTIONAL_FIELDS if event.get(field) is None]
         if missing_optional:
@@ -55,6 +59,13 @@ class AlertManager:
             "last_seen": timestamp,
             "count": 1,
         }
+
+    def filter_reason(self, alert):
+        """Return why an alert must not be kept as a normal alert, or None to keep it."""
+        minimum = self.config["min_severity"]
+        if SEVERITY_LEVELS.index(alert["severity"]) < SEVERITY_LEVELS.index(minimum):
+            return f"severity {alert['severity']} is below minimum {minimum}"
+        return None
 
     def map_severity(self, priority):
         """Single place that turns rule priority into severity (mapping lives in config)."""
