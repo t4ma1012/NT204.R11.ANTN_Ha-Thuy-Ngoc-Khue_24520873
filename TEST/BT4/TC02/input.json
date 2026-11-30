@@ -1,0 +1,14 @@
+{
+  "config_overrides": {
+    "severity_mapping": {"1": "CRITICAL", "2": "CRITICAL", "3": "MEDIUM", "4": "LOW"},
+    "default_severity": "MEDIUM"
+  },
+  "detection_events": [
+    {"timestamp": "2026-11-02T10:00:00Z", "sid": 2000001, "msg": "Priority 1", "priority": 1, "src_ip": "10.0.0.1", "src_port": 1111, "dst_ip": "192.168.1.1", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F1"},
+    {"timestamp": "2026-11-02T10:00:01Z", "sid": 2000002, "msg": "Priority 2", "priority": 2, "src_ip": "10.0.0.2", "src_port": 2222, "dst_ip": "192.168.1.1", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F2"},
+    {"timestamp": "2026-11-02T10:00:02Z", "sid": 2000003, "msg": "Priority 3", "priority": 3, "src_ip": "10.0.0.3", "src_port": 3333, "dst_ip": "192.168.1.1", "dst_port": 53, "protocol": "UDP", "application_protocol": "DNS", "flow_id": "F3"},
+    {"timestamp": "2026-11-02T10:00:03Z", "sid": 2000004, "msg": "Priority 4", "priority": 4, "src_ip": "10.0.0.4", "src_port": 4444, "dst_ip": "192.168.1.1", "dst_port": 25, "protocol": "TCP", "application_protocol": "SMTP", "flow_id": "F4"},
+    {"timestamp": "2026-11-02T10:00:04Z", "sid": 2000005, "msg": "No priority", "src_ip": "10.0.0.5", "src_port": 5555, "dst_ip": "192.168.1.1", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F5"}
+  ],
+  "expected_severity": ["CRITICAL", "CRITICAL", "MEDIUM", "LOW", "MEDIUM"]
+}

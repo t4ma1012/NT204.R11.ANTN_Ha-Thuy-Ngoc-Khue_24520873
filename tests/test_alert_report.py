@@ -47,3 +47,18 @@ def test_tc01_valid_detection_event_creates_alert():
     assert second["timestamp"] == "2026-11-02T09:05:30Z"
     assert second["protocol"] == "UDP"
     assert second["severity"] == "HIGH"
+
+
+def test_tc02_priority_maps_to_configured_severity():
+    data = read_input("TC02")
+    manager = AlertManager(load_config(overrides=data["config_overrides"]))
+
+    alerts = [manager.process(event)["alert"] for event in data["detection_events"]]
+    write_output(
+        "TC02",
+        {"severity_by_sid": {alert["sid"]: alert["severity"] for alert in alerts}},
+    )
+
+    assert [alert["severity"] for alert in alerts] == data["expected_severity"]
+    # same priority gives a different severity under the default config file
+    assert AlertManager(load_config()).map_severity(2) == "HIGH"

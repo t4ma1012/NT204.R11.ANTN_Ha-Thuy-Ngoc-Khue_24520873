@@ -1,0 +1,9 @@
+{
+  "severity_by_sid": {
+    "2000001": "CRITICAL",
+    "2000002": "CRITICAL",
+    "2000003": "MEDIUM",
+    "2000004": "LOW",
+    "2000005": "MEDIUM"
+  }
+}
