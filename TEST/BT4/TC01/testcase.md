@@ -31,6 +31,7 @@ python -m pytest -q tests\test_alert_report.py -k tc01
 Đạt. Hai alert được tạo với `alert_id` khác nhau; event thứ hai được chuẩn hóa thành sid `1000060`, timestamp `2026-11-02T09:05:30Z`, protocol `UDP`. Severity: priority 1 → `CRITICAL`, priority 2 → `HIGH`. Kết quả lưu trong `output.json`.
 
 - TC01: `1 passed`.
-- Toàn bộ pytest (chạy khi đã có TC01–TC03): `47 passed`, 6 cảnh báo deprecation từ Scapy.
+- Toàn bộ pytest: `45 passed`, 6 cảnh báo deprecation từ Scapy.
 
-![TC01 result](image.png)
+![TC01 - chạy riêng](image-1.png)
+![TC01 - toàn bộ pytest](image-2.png)
