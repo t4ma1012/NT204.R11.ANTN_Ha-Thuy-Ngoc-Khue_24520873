@@ -107,3 +107,19 @@ def test_tc04_alerts_below_min_severity_are_filtered():
         default_manager.process(event)["status"] == "created"
         for event in data["detection_events"]
     )
+
+
+def test_tc05_suppressed_sid_is_not_kept_as_alert():
+    data = read_input("TC05")
+    manager = AlertManager(load_config(overrides=data["config_overrides"]))
+
+    results = [manager.process(event) for event in data["detection_events"]]
+    write_output("TC05", {"results": results})
+
+    assert [result["status"] for result in results] == [
+        "created", "filtered", "filtered", "filtered",
+    ]
+    assert results[1]["reason"] == "sid 5000002 is suppressed"
+    assert results[2]["reason"] == "sid 5000003 is suppressed"
+    assert results[3]["reason"] == "src_ip 10.0.0.99 is ignored"
+    assert all("alert" not in result for result in results[1:])

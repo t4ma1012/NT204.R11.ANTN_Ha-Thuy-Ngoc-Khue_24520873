@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "A95be5c6a2b884644afd6d8d7563da780",
+        "timestamp": "2026-11-02T13:00:00Z",
+        "sid": 5000001,
+        "rev": null,
+        "msg": "Normal alert",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": null,
+        "src_ip": "10.0.0.1",
+        "src_port": 1111,
+        "dst_ip": "192.168.1.10",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F1",
+        "first_seen": "2026-11-02T13:00:00Z",
+        "last_seen": "2026-11-02T13:00:00Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "filtered",
+      "reason": "sid 5000002 is suppressed",
+      "sid": 5000002
+    },
+    {
+      "status": "filtered",
+      "reason": "sid 5000003 is suppressed",
+      "sid": 5000003
+    },
+    {
+      "status": "filtered",
+      "reason": "src_ip 10.0.0.99 is ignored",
+      "sid": 5000004
+    }
+  ]
+}

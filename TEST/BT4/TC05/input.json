@@ -1,0 +1,9 @@
+{
+  "config_overrides": {"suppressed_sids": [5000002, "5000003"], "ignored_src_ips": ["10.0.0.99"]},
+  "detection_events": [
+    {"timestamp": "2026-11-02T13:00:00Z", "sid": 5000001, "msg": "Normal alert", "priority": 2, "src_ip": "10.0.0.1", "src_port": 1111, "dst_ip": "192.168.1.10", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F1"},
+    {"timestamp": "2026-11-02T13:00:01Z", "sid": 5000002, "msg": "Noisy rule", "priority": 1, "src_ip": "10.0.0.2", "src_port": 2222, "dst_ip": "192.168.1.10", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F2"},
+    {"timestamp": "2026-11-02T13:00:02Z", "sid": "5000003", "msg": "Suppressed by string SID", "priority": 3, "src_ip": "10.0.0.3", "src_port": 3333, "dst_ip": "192.168.1.10", "dst_port": 53, "protocol": "UDP", "application_protocol": "DNS", "flow_id": "F3"},
+    {"timestamp": "2026-11-02T13:00:03Z", "sid": 5000004, "msg": "Trusted scanner", "priority": 2, "src_ip": "10.0.0.99", "src_port": 4444, "dst_ip": "192.168.1.10", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F4"}
+  ]
+}

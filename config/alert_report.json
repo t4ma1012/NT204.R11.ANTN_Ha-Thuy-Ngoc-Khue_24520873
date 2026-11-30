@@ -3,6 +3,9 @@
   "default_severity": "LOW",
   "min_severity": "LOW",
   "suppressed_sids": [],
+  "ignored_src_ips": [],
+  "ignored_dst_ips": [],
+  "ignored_protocols": [],
   "aggregation": {"enabled": true, "window_seconds": 60},
   "storage": {"type": "jsonl", "path": "output/alerts.jsonl"},
   "report": {"top_n": 5}

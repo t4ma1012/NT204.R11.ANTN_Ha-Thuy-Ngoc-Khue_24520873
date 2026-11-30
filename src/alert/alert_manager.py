@@ -62,6 +62,12 @@ class AlertManager:
 
     def filter_reason(self, alert):
         """Return why an alert must not be kept as a normal alert, or None to keep it."""
+        if alert["sid"] in {int(sid) for sid in self.config.get("suppressed_sids", [])}:
+            return f"sid {alert['sid']} is suppressed"
+        for field in ("src_ip", "dst_ip", "protocol"):
+            ignored = self.config.get(f"ignored_{field}s", [])
+            if alert[field] in ignored:
+                return f"{field} {alert[field]} is ignored"
         minimum = self.config["min_severity"]
         if SEVERITY_LEVELS.index(alert["severity"]) < SEVERITY_LEVELS.index(minimum):
             return f"severity {alert['severity']} is below minimum {minimum}"
