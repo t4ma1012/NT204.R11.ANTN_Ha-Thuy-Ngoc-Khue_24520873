@@ -1,0 +1,207 @@
+{
+  "config_overrides": {
+    "aggregation": {
+      "enabled": true,
+      "window_seconds": 60
+    },
+    "storage": {
+      "type": "jsonl",
+      "path": "TEST/BT4/TC13/alerts.jsonl"
+    }
+  },
+  "period": {
+    "from": "2026-11-07T00:00:00Z",
+    "to": "2026-11-07T23:59:59Z"
+  },
+  "detection_events": [
+    {
+      "timestamp": "2026-11-07T08:05:00Z",
+      "sid": 13001,
+      "msg": "HTTP SQL injection",
+      "priority": 2,
+      "src_ip": "10.0.0.5",
+      "src_port": 40001,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F1"
+    },
+    {
+      "timestamp": "2026-11-07T08:20:00Z",
+      "sid": 13001,
+      "msg": "HTTP SQL injection",
+      "priority": 2,
+      "src_ip": "10.0.0.6",
+      "src_port": 40002,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F2"
+    },
+    {
+      "timestamp": "2026-11-07T08:20:30Z",
+      "sid": 13001,
+      "msg": "HTTP SQL injection",
+      "priority": 2,
+      "src_ip": "10.0.0.6",
+      "src_port": 40003,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F3"
+    },
+    {
+      "timestamp": "2026-11-07T08:45:00Z",
+      "sid": 13002,
+      "msg": "DNS tunneling",
+      "priority": 2,
+      "src_ip": "10.0.0.6",
+      "src_port": 40004,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 53,
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "flow_id": "F4"
+    },
+    {
+      "timestamp": "2026-11-07T09:10:00Z",
+      "sid": 13002,
+      "msg": "DNS tunneling",
+      "priority": 2,
+      "src_ip": "10.0.0.7",
+      "src_port": 40005,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 53,
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "flow_id": "F5"
+    },
+    {
+      "timestamp": "2026-11-07T09:30:00Z",
+      "sid": 13003,
+      "msg": "SMTP spam relay",
+      "priority": 2,
+      "src_ip": "10.0.0.5",
+      "src_port": 40006,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 25,
+      "protocol": "TCP",
+      "application_protocol": "SMTP",
+      "flow_id": "F6"
+    },
+    {
+      "timestamp": "2026-11-07T09:59:59Z",
+      "sid": 13004,
+      "msg": "SSH scan",
+      "priority": 2,
+      "src_ip": "10.0.0.5",
+      "src_port": 40007,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 22,
+      "protocol": "TCP",
+      "application_protocol": null,
+      "flow_id": "F7"
+    },
+    {
+      "timestamp": "2026-11-07T10:00:00Z",
+      "sid": 13002,
+      "msg": "DNS tunneling",
+      "priority": 2,
+      "src_ip": "10.0.0.8",
+      "src_port": 40008,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 53,
+      "protocol": "UDP",
+      "application_protocol": "DNS",
+      "flow_id": "F8"
+    },
+    {
+      "timestamp": "2026-11-07T12:15:00Z",
+      "sid": 13001,
+      "msg": "HTTP SQL injection",
+      "priority": 2,
+      "src_ip": "10.0.0.9",
+      "src_port": 40009,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F9"
+    },
+    {
+      "timestamp": "2026-11-06T23:59:59Z",
+      "sid": 13001,
+      "msg": "HTTP SQL injection",
+      "priority": 2,
+      "src_ip": "10.0.0.5",
+      "src_port": 40010,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F10"
+    }
+  ],
+  "expected": {
+    "comment": "each entry is [key, alerts, events]",
+    "by_protocol": [
+      [
+        "TCP",
+        5,
+        6
+      ],
+      [
+        "UDP",
+        3,
+        3
+      ]
+    ],
+    "by_application_protocol": [
+      [
+        "HTTP",
+        3,
+        4
+      ],
+      [
+        "DNS",
+        3,
+        3
+      ],
+      [
+        "SMTP",
+        1,
+        1
+      ],
+      [
+        "unknown",
+        1,
+        1
+      ]
+    ],
+    "alerts_per_hour": [
+      [
+        "2026-11-07T08:00:00Z",
+        3,
+        4
+      ],
+      [
+        "2026-11-07T09:00:00Z",
+        3,
+        3
+      ],
+      [
+        "2026-11-07T10:00:00Z",
+        1,
+        1
+      ],
+      [
+        "2026-11-07T12:00:00Z",
+        1,
+        1
+      ]
+    ]
+  }
+}

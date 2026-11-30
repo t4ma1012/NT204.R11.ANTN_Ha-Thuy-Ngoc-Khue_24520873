@@ -137,6 +137,42 @@
         "alerts": 2,
         "events": 2
       }
+    ],
+    "by_protocol": [
+      {
+        "protocol": "TCP",
+        "alerts": 12,
+        "events": 14
+      }
+    ],
+    "by_application_protocol": [
+      {
+        "application_protocol": "HTTP",
+        "alerts": 12,
+        "events": 14
+      }
+    ],
+    "alerts_per_hour": [
+      {
+        "hour": "2026-11-06T08:00:00Z",
+        "alerts": 4,
+        "events": 4
+      },
+      {
+        "hour": "2026-11-06T09:00:00Z",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "hour": "2026-11-06T10:00:00Z",
+        "alerts": 3,
+        "events": 5
+      },
+      {
+        "hour": "2026-11-06T11:00:00Z",
+        "alerts": 2,
+        "events": 2
+      }
     ]
   }
 }

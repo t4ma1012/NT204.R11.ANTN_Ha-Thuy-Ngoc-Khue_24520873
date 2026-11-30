@@ -34,7 +34,21 @@ class ReportGenerator:
             "top_classtypes": by_classtype[: self.top_n],
             "top_src_ips": rank(alerts, "src_ip")[: self.top_n],
             "top_dst_ips": rank(alerts, "dst_ip")[: self.top_n],
+            "by_protocol": rank(alerts, "protocol"),
+            "by_application_protocol": rank(alerts, "application_protocol"),
+            "alerts_per_hour": per_hour(alerts),
         }
+
+
+def per_hour(alerts):
+    """Alerts/events per hour in time order; an aggregated alert counts in the hour of its first_seen."""
+    hours = {}
+    for alert in alerts:
+        hour = alert["first_seen"][:13] + ":00:00Z"
+        entry = hours.setdefault(hour, {"hour": hour, "alerts": 0, "events": 0})
+        entry["alerts"] += 1
+        entry["events"] += alert["count"]
+    return [hours[hour] for hour in sorted(hours)]
 
 
 def rank(alerts, field):

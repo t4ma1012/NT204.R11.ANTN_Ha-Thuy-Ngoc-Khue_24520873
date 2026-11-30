@@ -1,0 +1,173 @@
+{
+  "report": {
+    "period": {
+      "from": "2026-11-07T00:00:00Z",
+      "to": "2026-11-07T23:59:59Z"
+    },
+    "total_alerts": 8,
+    "total_events": 9,
+    "severity_distribution": {
+      "CRITICAL": 0,
+      "HIGH": 8,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "top_n": 5,
+    "by_sid": [
+      {
+        "sid": 13001,
+        "alerts": 3,
+        "events": 4,
+        "msg": "HTTP SQL injection"
+      },
+      {
+        "sid": 13002,
+        "alerts": 3,
+        "events": 3,
+        "msg": "DNS tunneling"
+      },
+      {
+        "sid": 13003,
+        "alerts": 1,
+        "events": 1,
+        "msg": "SMTP spam relay"
+      },
+      {
+        "sid": 13004,
+        "alerts": 1,
+        "events": 1,
+        "msg": "SSH scan"
+      }
+    ],
+    "top_sids": [
+      {
+        "sid": 13001,
+        "alerts": 3,
+        "events": 4,
+        "msg": "HTTP SQL injection"
+      },
+      {
+        "sid": 13002,
+        "alerts": 3,
+        "events": 3,
+        "msg": "DNS tunneling"
+      },
+      {
+        "sid": 13003,
+        "alerts": 1,
+        "events": 1,
+        "msg": "SMTP spam relay"
+      },
+      {
+        "sid": 13004,
+        "alerts": 1,
+        "events": 1,
+        "msg": "SSH scan"
+      }
+    ],
+    "by_classtype": [
+      {
+        "classtype": "unknown",
+        "alerts": 8,
+        "events": 9
+      }
+    ],
+    "top_classtypes": [
+      {
+        "classtype": "unknown",
+        "alerts": 8,
+        "events": 9
+      }
+    ],
+    "top_src_ips": [
+      {
+        "src_ip": "10.0.0.5",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "src_ip": "10.0.0.6",
+        "alerts": 2,
+        "events": 3
+      },
+      {
+        "src_ip": "10.0.0.7",
+        "alerts": 1,
+        "events": 1
+      },
+      {
+        "src_ip": "10.0.0.8",
+        "alerts": 1,
+        "events": 1
+      },
+      {
+        "src_ip": "10.0.0.9",
+        "alerts": 1,
+        "events": 1
+      }
+    ],
+    "top_dst_ips": [
+      {
+        "dst_ip": "192.168.1.20",
+        "alerts": 8,
+        "events": 9
+      }
+    ],
+    "by_protocol": [
+      {
+        "protocol": "TCP",
+        "alerts": 5,
+        "events": 6
+      },
+      {
+        "protocol": "UDP",
+        "alerts": 3,
+        "events": 3
+      }
+    ],
+    "by_application_protocol": [
+      {
+        "application_protocol": "HTTP",
+        "alerts": 3,
+        "events": 4
+      },
+      {
+        "application_protocol": "DNS",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "application_protocol": "SMTP",
+        "alerts": 1,
+        "events": 1
+      },
+      {
+        "application_protocol": "unknown",
+        "alerts": 1,
+        "events": 1
+      }
+    ],
+    "alerts_per_hour": [
+      {
+        "hour": "2026-11-07T08:00:00Z",
+        "alerts": 3,
+        "events": 4
+      },
+      {
+        "hour": "2026-11-07T09:00:00Z",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "hour": "2026-11-07T10:00:00Z",
+        "alerts": 1,
+        "events": 1
+      },
+      {
+        "hour": "2026-11-07T12:00:00Z",
+        "alerts": 1,
+        "events": 1
+      }
+    ]
+  }
+}

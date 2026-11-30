@@ -134,6 +134,67 @@
         "alerts": 1,
         "events": 1
       }
+    ],
+    "by_protocol": [
+      {
+        "protocol": "TCP",
+        "alerts": 5,
+        "events": 7
+      },
+      {
+        "protocol": "UDP",
+        "alerts": 1,
+        "events": 2
+      }
+    ],
+    "by_application_protocol": [
+      {
+        "application_protocol": "HTTP",
+        "alerts": 2,
+        "events": 4
+      },
+      {
+        "application_protocol": "unknown",
+        "alerts": 2,
+        "events": 2
+      },
+      {
+        "application_protocol": "DNS",
+        "alerts": 1,
+        "events": 2
+      },
+      {
+        "application_protocol": "SMTP",
+        "alerts": 1,
+        "events": 1
+      }
+    ],
+    "alerts_per_hour": [
+      {
+        "hour": "2026-11-05T08:00:00Z",
+        "alerts": 1,
+        "events": 3
+      },
+      {
+        "hour": "2026-11-05T09:00:00Z",
+        "alerts": 2,
+        "events": 2
+      },
+      {
+        "hour": "2026-11-05T10:00:00Z",
+        "alerts": 1,
+        "events": 2
+      },
+      {
+        "hour": "2026-11-05T11:00:00Z",
+        "alerts": 1,
+        "events": 1
+      },
+      {
+        "hour": "2026-11-05T12:00:00Z",
+        "alerts": 1,
+        "events": 1
+      }
     ]
   },
   "empty_period_report": {
@@ -155,6 +216,9 @@
     "by_classtype": [],
     "top_classtypes": [],
     "top_src_ips": [],
-    "top_dst_ips": []
+    "top_dst_ips": [],
+    "by_protocol": [],
+    "by_application_protocol": [],
+    "alerts_per_hour": []
   }
 }

@@ -330,3 +330,26 @@ def test_tc12_top_n_sid_classtype_and_ip():
     assert report["by_classtype"][-1]["classtype"] == "unknown"
     assert as_rows(report["top_src_ips"], "src_ip") == expected["top_src_ips"]
     assert as_rows(report["top_dst_ips"], "dst_ip") == expected["top_dst_ips"]
+
+
+def test_tc13_protocol_and_time_statistics():
+    data = read_input("TC13")
+    config, repository = build_repository("TC13", data["config_overrides"])
+    report = ReportGenerator(repository, config["report"]["top_n"]).generate(
+        data["period"]["from"], data["period"]["to"]
+    )
+    write_output("TC13", {"report": report})
+
+    def as_rows(entries, field):
+        return [[entry[field], entry["alerts"], entry["events"]] for entry in entries]
+
+    expected = data["expected"]
+    assert report["total_alerts"] == 8 and report["total_events"] == 9
+    assert as_rows(report["by_protocol"], "protocol") == expected["by_protocol"]
+    assert (
+        as_rows(report["by_application_protocol"], "application_protocol")
+        == expected["by_application_protocol"]
+    )
+    assert as_rows(report["alerts_per_hour"], "hour") == expected["alerts_per_hour"]
+    for breakdown in ("by_protocol", "by_application_protocol", "alerts_per_hour"):
+        assert sum(entry["alerts"] for entry in report[breakdown]) == report["total_alerts"]
