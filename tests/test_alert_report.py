@@ -307,3 +307,26 @@ def test_tc11_report_severity_statistics():
     assert len(repository.load_all()) == 7
     assert empty["total_alerts"] == 0 and empty["total_events"] == 0
     assert set(empty["severity_distribution"].values()) == {0}
+
+
+def test_tc12_top_n_sid_classtype_and_ip():
+    data = read_input("TC12")
+    config, repository = build_repository("TC12", data["config_overrides"])
+    report = ReportGenerator(repository, config["report"]["top_n"]).generate(
+        data["period"]["from"], data["period"]["to"]
+    )
+    write_output("TC12", {"report": report})
+
+    def as_rows(entries, field):
+        return [[entry[field], entry["alerts"], entry["events"]] for entry in entries]
+
+    expected = data["expected"]
+    assert report["top_n"] == 3
+    assert report["total_alerts"] == 12 and report["total_events"] == 14
+    assert as_rows(report["by_sid"], "sid") == expected["by_sid"]
+    assert as_rows(report["top_sids"], "sid") == expected["top_sids"]
+    assert report["top_sids"][0]["msg"] == "Web shell upload"
+    assert as_rows(report["top_classtypes"], "classtype") == expected["top_classtypes"]
+    assert report["by_classtype"][-1]["classtype"] == "unknown"
+    assert as_rows(report["top_src_ips"], "src_ip") == expected["top_src_ips"]
+    assert as_rows(report["top_dst_ips"], "dst_ip") == expected["top_dst_ips"]

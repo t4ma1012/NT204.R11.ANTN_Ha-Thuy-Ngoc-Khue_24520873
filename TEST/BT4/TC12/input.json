@@ -1,0 +1,314 @@
+{
+  "config_overrides": {
+    "aggregation": {
+      "enabled": true,
+      "window_seconds": 60
+    },
+    "storage": {
+      "type": "jsonl",
+      "path": "TEST/BT4/TC12/alerts.jsonl"
+    },
+    "report": {
+      "top_n": 3
+    }
+  },
+  "period": {
+    "from": "2026-11-06T00:00:00Z",
+    "to": "2026-11-06T23:59:59Z"
+  },
+  "detection_events": [
+    {
+      "timestamp": "2026-11-06T08:00:00Z",
+      "sid": 12001,
+      "msg": "Web shell upload",
+      "priority": 1,
+      "classtype": "web-application-attack",
+      "src_ip": "10.0.0.5",
+      "src_port": 40001,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F1"
+    },
+    {
+      "timestamp": "2026-11-06T08:10:00Z",
+      "sid": 12001,
+      "msg": "Web shell upload",
+      "priority": 1,
+      "classtype": "web-application-attack",
+      "src_ip": "10.0.0.6",
+      "src_port": 40002,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F2"
+    },
+    {
+      "timestamp": "2026-11-06T08:20:00Z",
+      "sid": 12001,
+      "msg": "Web shell upload",
+      "priority": 1,
+      "classtype": "web-application-attack",
+      "src_ip": "10.0.0.7",
+      "src_port": 40003,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F3"
+    },
+    {
+      "timestamp": "2026-11-06T08:30:00Z",
+      "sid": 12001,
+      "msg": "Web shell upload",
+      "priority": 1,
+      "classtype": "web-application-attack",
+      "src_ip": "10.0.0.5",
+      "src_port": 40004,
+      "dst_ip": "192.168.1.30",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F4"
+    },
+    {
+      "timestamp": "2026-11-06T09:00:00Z",
+      "sid": 12002,
+      "msg": "Admin login brute force",
+      "priority": 2,
+      "classtype": "attempted-admin",
+      "src_ip": "10.0.0.5",
+      "src_port": 40005,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F5"
+    },
+    {
+      "timestamp": "2026-11-06T09:10:00Z",
+      "sid": 12002,
+      "msg": "Admin login brute force",
+      "priority": 2,
+      "classtype": "attempted-admin",
+      "src_ip": "10.0.0.6",
+      "src_port": 40006,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F6"
+    },
+    {
+      "timestamp": "2026-11-06T09:20:00Z",
+      "sid": 12002,
+      "msg": "Admin login brute force",
+      "priority": 2,
+      "classtype": "attempted-admin",
+      "src_ip": "10.0.0.8",
+      "src_port": 40007,
+      "dst_ip": "192.168.1.40",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F7"
+    },
+    {
+      "timestamp": "2026-11-06T10:00:00Z",
+      "sid": 12003,
+      "msg": "Trojan beacon",
+      "priority": 2,
+      "classtype": "trojan-activity",
+      "src_ip": "10.0.0.5",
+      "src_port": 40008,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F8"
+    },
+    {
+      "timestamp": "2026-11-06T10:00:20Z",
+      "sid": 12003,
+      "msg": "Trojan beacon",
+      "priority": 2,
+      "classtype": "trojan-activity",
+      "src_ip": "10.0.0.5",
+      "src_port": 40009,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F9"
+    },
+    {
+      "timestamp": "2026-11-06T10:00:40Z",
+      "sid": 12003,
+      "msg": "Trojan beacon",
+      "priority": 2,
+      "classtype": "trojan-activity",
+      "src_ip": "10.0.0.5",
+      "src_port": 40010,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F10"
+    },
+    {
+      "timestamp": "2026-11-06T10:10:00Z",
+      "sid": 12003,
+      "msg": "Trojan beacon",
+      "priority": 2,
+      "classtype": "trojan-activity",
+      "src_ip": "10.0.0.9",
+      "src_port": 40011,
+      "dst_ip": "192.168.1.40",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F11"
+    },
+    {
+      "timestamp": "2026-11-06T10:20:00Z",
+      "sid": 12003,
+      "msg": "Trojan beacon",
+      "priority": 2,
+      "classtype": "trojan-activity",
+      "src_ip": "10.0.0.6",
+      "src_port": 40012,
+      "dst_ip": "192.168.1.30",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F12"
+    },
+    {
+      "timestamp": "2026-11-06T11:00:00Z",
+      "sid": 12004,
+      "msg": "Directory traversal",
+      "priority": 3,
+      "classtype": "web-application-attack",
+      "src_ip": "10.0.0.5",
+      "src_port": 40013,
+      "dst_ip": "192.168.1.40",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F13"
+    },
+    {
+      "timestamp": "2026-11-06T11:10:00Z",
+      "sid": 12005,
+      "msg": "Unclassified rule",
+      "priority": 4,
+      "src_ip": "10.0.0.8",
+      "src_port": 40014,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F14"
+    }
+  ],
+  "expected": {
+    "comment": "each entry is [key, alerts, events]",
+    "by_sid": [
+      [
+        12001,
+        4,
+        4
+      ],
+      [
+        12003,
+        3,
+        5
+      ],
+      [
+        12002,
+        3,
+        3
+      ],
+      [
+        12004,
+        1,
+        1
+      ],
+      [
+        12005,
+        1,
+        1
+      ]
+    ],
+    "top_sids": [
+      [
+        12001,
+        4,
+        4
+      ],
+      [
+        12003,
+        3,
+        5
+      ],
+      [
+        12002,
+        3,
+        3
+      ]
+    ],
+    "top_classtypes": [
+      [
+        "web-application-attack",
+        5,
+        5
+      ],
+      [
+        "trojan-activity",
+        3,
+        5
+      ],
+      [
+        "attempted-admin",
+        3,
+        3
+      ]
+    ],
+    "top_src_ips": [
+      [
+        "10.0.0.5",
+        5,
+        7
+      ],
+      [
+        "10.0.0.6",
+        3,
+        3
+      ],
+      [
+        "10.0.0.8",
+        2,
+        2
+      ]
+    ],
+    "top_dst_ips": [
+      [
+        "192.168.1.20",
+        7,
+        9
+      ],
+      [
+        "192.168.1.40",
+        3,
+        3
+      ],
+      [
+        "192.168.1.30",
+        2,
+        2
+      ]
+    ]
+  }
+}

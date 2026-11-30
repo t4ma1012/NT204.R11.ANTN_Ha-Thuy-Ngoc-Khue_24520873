@@ -1,0 +1,142 @@
+{
+  "report": {
+    "period": {
+      "from": "2026-11-06T00:00:00Z",
+      "to": "2026-11-06T23:59:59Z"
+    },
+    "total_alerts": 12,
+    "total_events": 14,
+    "severity_distribution": {
+      "CRITICAL": 4,
+      "HIGH": 6,
+      "MEDIUM": 1,
+      "LOW": 1
+    },
+    "top_n": 3,
+    "by_sid": [
+      {
+        "sid": 12001,
+        "alerts": 4,
+        "events": 4,
+        "msg": "Web shell upload"
+      },
+      {
+        "sid": 12003,
+        "alerts": 3,
+        "events": 5,
+        "msg": "Trojan beacon"
+      },
+      {
+        "sid": 12002,
+        "alerts": 3,
+        "events": 3,
+        "msg": "Admin login brute force"
+      },
+      {
+        "sid": 12004,
+        "alerts": 1,
+        "events": 1,
+        "msg": "Directory traversal"
+      },
+      {
+        "sid": 12005,
+        "alerts": 1,
+        "events": 1,
+        "msg": "Unclassified rule"
+      }
+    ],
+    "top_sids": [
+      {
+        "sid": 12001,
+        "alerts": 4,
+        "events": 4,
+        "msg": "Web shell upload"
+      },
+      {
+        "sid": 12003,
+        "alerts": 3,
+        "events": 5,
+        "msg": "Trojan beacon"
+      },
+      {
+        "sid": 12002,
+        "alerts": 3,
+        "events": 3,
+        "msg": "Admin login brute force"
+      }
+    ],
+    "by_classtype": [
+      {
+        "classtype": "web-application-attack",
+        "alerts": 5,
+        "events": 5
+      },
+      {
+        "classtype": "trojan-activity",
+        "alerts": 3,
+        "events": 5
+      },
+      {
+        "classtype": "attempted-admin",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "classtype": "unknown",
+        "alerts": 1,
+        "events": 1
+      }
+    ],
+    "top_classtypes": [
+      {
+        "classtype": "web-application-attack",
+        "alerts": 5,
+        "events": 5
+      },
+      {
+        "classtype": "trojan-activity",
+        "alerts": 3,
+        "events": 5
+      },
+      {
+        "classtype": "attempted-admin",
+        "alerts": 3,
+        "events": 3
+      }
+    ],
+    "top_src_ips": [
+      {
+        "src_ip": "10.0.0.5",
+        "alerts": 5,
+        "events": 7
+      },
+      {
+        "src_ip": "10.0.0.6",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "src_ip": "10.0.0.8",
+        "alerts": 2,
+        "events": 2
+      }
+    ],
+    "top_dst_ips": [
+      {
+        "dst_ip": "192.168.1.20",
+        "alerts": 7,
+        "events": 9
+      },
+      {
+        "dst_ip": "192.168.1.40",
+        "alerts": 3,
+        "events": 3
+      },
+      {
+        "dst_ip": "192.168.1.30",
+        "alerts": 2,
+        "events": 2
+      }
+    ]
+  }
+}
