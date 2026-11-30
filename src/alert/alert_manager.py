@@ -4,6 +4,10 @@ from datetime import datetime, timezone
 from src.alert.config import load_config
 
 
+REQUIRED_FIELDS = ("timestamp", "sid", "src_ip", "dst_ip", "protocol")
+OPTIONAL_FIELDS = ("msg", "src_port", "dst_port", "application_protocol", "flow_id")
+
+
 class AlertManager:
     """Turns Detection Events from the Core Engine into normalized Alert Objects."""
 
@@ -11,7 +15,22 @@ class AlertManager:
         self.config = config if config is not None else load_config()
 
     def process(self, event):
-        alert = self.create_alert(event)
+        """Return {"status": created|partial|rejected, ...}; never raises on bad input."""
+        if not isinstance(event, dict):
+            return {"status": "rejected", "reason": "event is not a JSON object"}
+
+        missing = [field for field in REQUIRED_FIELDS if event.get(field) in (None, "")]
+        if missing:
+            return {"status": "rejected", "reason": "missing required fields: " + ", ".join(missing)}
+
+        try:
+            alert = self.create_alert(event)
+        except (TypeError, ValueError, OverflowError, OSError) as error:
+            return {"status": "rejected", "reason": f"invalid field value: {error}"}
+
+        missing_optional = [field for field in OPTIONAL_FIELDS if event.get(field) is None]
+        if missing_optional:
+            return {"status": "partial", "missing_fields": missing_optional, "alert": alert}
         return {"status": "created", "alert": alert}
 
     def create_alert(self, event):

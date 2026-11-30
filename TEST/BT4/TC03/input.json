@@ -1,0 +1,11 @@
+{
+  "detection_events": [
+    {"timestamp": "2026-11-02T11:00:00Z", "msg": "Missing SID", "priority": 2, "src_ip": "10.0.0.5", "src_port": 1234, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F1"},
+    {"sid": 3000002, "msg": "Missing timestamp and dst_ip", "priority": 2, "src_ip": "10.0.0.5", "src_port": 1234, "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F2"},
+    {"timestamp": "not-a-time", "sid": 3000003, "msg": "Bad timestamp", "priority": 2, "src_ip": "10.0.0.5", "src_port": 1234, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F3"},
+    {"timestamp": "2026-11-02T11:00:03Z", "sid": "abc", "msg": "Bad SID", "priority": 2, "src_ip": "10.0.0.5", "src_port": 1234, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F4"},
+    "this is not an event",
+    {"timestamp": "2026-11-02T11:00:05Z", "sid": 3000006, "priority": 3, "src_ip": "10.0.0.5", "dst_ip": "192.168.1.20", "protocol": "TCP"},
+    {"timestamp": "2026-11-02T11:00:06Z", "sid": 3000007, "msg": "Complete event", "priority": 1, "src_ip": "10.0.0.5", "src_port": 1234, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F7"}
+  ]
+}

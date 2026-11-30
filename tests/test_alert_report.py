@@ -62,3 +62,26 @@ def test_tc02_priority_maps_to_configured_severity():
     assert [alert["severity"] for alert in alerts] == data["expected_severity"]
     # same priority gives a different severity under the default config file
     assert AlertManager(load_config()).map_severity(2) == "HIGH"
+
+
+def test_tc03_event_missing_fields_is_rejected_or_partial():
+    events = read_input("TC03")["detection_events"]
+    manager = AlertManager(load_config())
+
+    results = [manager.process(event) for event in events]
+    write_output("TC03", {"results": results})
+
+    assert [result["status"] for result in results] == [
+        "rejected", "rejected", "rejected", "rejected", "rejected", "partial", "created",
+    ]
+    assert results[0]["reason"] == "missing required fields: sid"
+    assert results[1]["reason"] == "missing required fields: timestamp, dst_ip"
+    assert results[2]["reason"].startswith("invalid field value")
+    assert results[3]["reason"].startswith("invalid field value")
+    assert results[4]["reason"] == "event is not a JSON object"
+    assert all("alert" not in result for result in results[:5])
+    assert results[5]["missing_fields"] == [
+        "msg", "src_port", "dst_port", "application_protocol", "flow_id",
+    ]
+    assert results[5]["alert"]["sid"] == 3000006
+    assert results[5]["alert"]["flow_id"] is None

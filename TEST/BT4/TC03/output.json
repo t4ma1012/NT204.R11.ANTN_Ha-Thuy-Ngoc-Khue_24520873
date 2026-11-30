@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "status": "rejected",
+      "reason": "missing required fields: sid"
+    },
+    {
+      "status": "rejected",
+      "reason": "missing required fields: timestamp, dst_ip"
+    },
+    {
+      "status": "rejected",
+      "reason": "invalid field value: Invalid isoformat string: 'not-a-time'"
+    },
+    {
+      "status": "rejected",
+      "reason": "invalid field value: invalid literal for int() with base 10: 'abc'"
+    },
+    {
+      "status": "rejected",
+      "reason": "event is not a JSON object"
+    },
+    {
+      "status": "partial",
+      "missing_fields": [
+        "msg",
+        "src_port",
+        "dst_port",
+        "application_protocol",
+        "flow_id"
+      ],
+      "alert": {
+        "alert_id": "A595d85296c604120b55526743e75775b",
+        "timestamp": "2026-11-02T11:00:05Z",
+        "sid": 3000006,
+        "rev": null,
+        "msg": null,
+        "priority": 3,
+        "severity": "MEDIUM",
+        "classtype": null,
+        "src_ip": "10.0.0.5",
+        "src_port": null,
+        "dst_ip": "192.168.1.20",
+        "dst_port": null,
+        "protocol": "TCP",
+        "application_protocol": null,
+        "flow_id": null,
+        "first_seen": "2026-11-02T11:00:05Z",
+        "last_seen": "2026-11-02T11:00:05Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "A27d1cd733d364c6ebef85b4d279efcc6",
+        "timestamp": "2026-11-02T11:00:06Z",
+        "sid": 3000007,
+        "rev": null,
+        "msg": "Complete event",
+        "priority": 1,
+        "severity": "CRITICAL",
+        "classtype": null,
+        "src_ip": "10.0.0.5",
+        "src_port": 1234,
+        "dst_ip": "192.168.1.20",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F7",
+        "first_seen": "2026-11-02T11:00:06Z",
+        "last_seen": "2026-11-02T11:00:06Z",
+        "count": 1
+      }
+    }
+  ]
+}
