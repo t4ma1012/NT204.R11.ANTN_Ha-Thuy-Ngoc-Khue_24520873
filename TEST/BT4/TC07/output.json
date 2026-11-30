@@ -1,0 +1,51 @@
+{
+  "statuses": [
+    "partial",
+    "aggregated",
+    "aggregated",
+    "created",
+    "aggregated"
+  ],
+  "alert_groups": [
+    {
+      "alert_id": "Aadba77025122481db53f11a9ed288b99",
+      "timestamp": "2026-11-02T15:00:10Z",
+      "sid": 7000001,
+      "rev": null,
+      "msg": "Brute force login",
+      "priority": 2,
+      "severity": "HIGH",
+      "classtype": null,
+      "src_ip": "10.0.0.7",
+      "src_port": 50001,
+      "dst_ip": "192.168.1.25",
+      "dst_port": 22,
+      "protocol": "TCP",
+      "application_protocol": null,
+      "flow_id": "F1",
+      "first_seen": "2026-11-02T15:00:05Z",
+      "last_seen": "2026-11-02T15:01:00Z",
+      "count": 4
+    },
+    {
+      "alert_id": "Ad496af90795b4fbf88dff4b0c00aa15f",
+      "timestamp": "2026-11-02T15:00:40Z",
+      "sid": 7000099,
+      "rev": null,
+      "msg": "Unrelated rule",
+      "priority": 3,
+      "severity": "MEDIUM",
+      "classtype": null,
+      "src_ip": "10.0.0.8",
+      "src_port": 50004,
+      "dst_ip": "192.168.1.25",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "F4",
+      "first_seen": "2026-11-02T15:00:40Z",
+      "last_seen": "2026-11-02T15:00:40Z",
+      "count": 1
+    }
+  ]
+}

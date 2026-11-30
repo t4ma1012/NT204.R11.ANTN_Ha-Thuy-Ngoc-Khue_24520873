@@ -138,3 +138,27 @@ def test_tc06_different_events_create_independent_alerts():
     assert len({alert["alert_id"] for alert in alerts}) == 4
     assert all(alert["count"] == 1 for alert in alerts)
     assert len(manager.groups) == 4
+
+
+def test_tc07_repeated_events_in_window_are_aggregated():
+    data = read_input("TC07")
+    manager = AlertManager(load_config(overrides=data["config_overrides"]))
+
+    results = [manager.process(event) for event in data["detection_events"]]
+    groups = list(manager.groups.values())
+    write_output(
+        "TC07",
+        {"statuses": [result["status"] for result in results], "alert_groups": groups},
+    )
+
+    assert [result["status"] for result in results] == [
+        "partial", "aggregated", "aggregated", "created", "aggregated",
+    ]
+    assert len(groups) == 2
+    brute_force = manager.groups[(7000001, "10.0.0.7", "192.168.1.25")]
+    assert brute_force["count"] == 4
+    # out-of-order event (15:00:05) moves first_seen back
+    assert brute_force["first_seen"] == "2026-11-02T15:00:05Z"
+    assert brute_force["last_seen"] == "2026-11-02T15:01:00Z"
+    assert results[1]["alert"]["alert_id"] == results[0]["alert"]["alert_id"]
+    assert manager.groups[(7000099, "10.0.0.8", "192.168.1.25")]["count"] == 1

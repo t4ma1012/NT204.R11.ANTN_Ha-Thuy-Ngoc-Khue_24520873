@@ -1,0 +1,10 @@
+{
+  "config_overrides": {"aggregation": {"enabled": true, "window_seconds": 60}},
+  "detection_events": [
+    {"timestamp": "2026-11-02T15:00:10Z", "sid": 7000001, "msg": "Brute force login", "priority": 2, "src_ip": "10.0.0.7", "src_port": 50001, "dst_ip": "192.168.1.25", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F1"},
+    {"timestamp": "2026-11-02T15:00:30Z", "sid": 7000001, "msg": "Brute force login", "priority": 2, "src_ip": "10.0.0.7", "src_port": 50002, "dst_ip": "192.168.1.25", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F2"},
+    {"timestamp": "2026-11-02T15:00:05Z", "sid": 7000001, "msg": "Brute force login", "priority": 2, "src_ip": "10.0.0.7", "src_port": 50003, "dst_ip": "192.168.1.25", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F3"},
+    {"timestamp": "2026-11-02T15:00:40Z", "sid": 7000099, "msg": "Unrelated rule", "priority": 3, "src_ip": "10.0.0.8", "src_port": 50004, "dst_ip": "192.168.1.25", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F4"},
+    {"timestamp": "2026-11-02T15:01:00Z", "sid": 7000001, "msg": "Brute force login", "priority": 2, "src_ip": "10.0.0.7", "src_port": 50005, "dst_ip": "192.168.1.25", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F5"}
+  ]
+}
