@@ -6,6 +6,7 @@ import pytest
 from src.alert.alert_manager import AlertManager
 from src.alert.config import load_config
 from src.alert.repository import AlertRepository, create_repository
+from src.report.report_generator import ReportGenerator
 
 TEST_DIR = Path(__file__).resolve().parents[1] / "TEST" / "BT4"
 
@@ -285,3 +286,24 @@ def test_tc10_query_by_time_and_other_criteria():
     assert len(repository.load_all()) == 6
     for query, answer in zip(data["queries"], answers):
         assert answer["sids"] == query["expected_sids"], query["name"]
+
+
+def test_tc11_report_severity_statistics():
+    data = read_input("TC11")
+    config, repository = build_repository("TC11", data["config_overrides"])
+    generator = ReportGenerator(repository, config["report"]["top_n"])
+
+    report = generator.generate(data["period"]["from"], data["period"]["to"])
+    empty = generator.generate("2026-12-01T00:00:00Z", "2026-12-01T23:59:59Z")
+    write_output("TC11", {"report": report, "empty_period_report": empty})
+
+    expected = data["expected"]
+    assert report["period"] == {"from": "2026-11-05T00:00:00Z", "to": "2026-11-05T23:59:59Z"}
+    assert report["total_alerts"] == expected["total_alerts"]
+    assert report["total_events"] == expected["total_events"]
+    assert report["severity_distribution"] == expected["severity_distribution"]
+    assert sum(report["severity_distribution"].values()) == report["total_alerts"]
+    # the 2026-11-04 alert is stored but outside the period
+    assert len(repository.load_all()) == 7
+    assert empty["total_alerts"] == 0 and empty["total_events"] == 0
+    assert set(empty["severity_distribution"].values()) == {0}
