@@ -1,0 +1,36 @@
+{
+  "detection_events": [
+    {
+      "timestamp": "2026-11-02T09:00:00Z",
+      "sid": 1000050,
+      "rev": 2,
+      "msg": "Traversal content detected",
+      "src_ip": "10.0.0.5",
+      "src_port": 52133,
+      "dst_ip": "192.168.1.20",
+      "dst_port": 80,
+      "protocol": "TCP",
+      "application_protocol": "HTTP",
+      "flow_id": "TCP-10.0.0.5:52133-192.168.1.20:80",
+      "match_info": [{"content": "../", "field": "payload", "nocase": false}],
+      "priority": 1,
+      "classtype": "web-application-attack"
+    },
+    {
+      "timestamp": "2026-11-02T16:05:30+07:00",
+      "sid": "1000060",
+      "rev": 1,
+      "msg": "DNS query to suspicious domain",
+      "src_ip": "10.0.0.8",
+      "src_port": 53000,
+      "dst_ip": "8.8.8.8",
+      "dst_port": 53,
+      "protocol": "udp",
+      "application_protocol": "DNS",
+      "flow_id": "UDP-10.0.0.8:53000-8.8.8.8:53",
+      "match_info": [{"content": "evil", "field": "payload", "nocase": true}],
+      "priority": 2,
+      "classtype": "trojan-activity"
+    }
+  ]
+}

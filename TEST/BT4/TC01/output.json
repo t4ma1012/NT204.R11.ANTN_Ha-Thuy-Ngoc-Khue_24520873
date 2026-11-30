@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "Aa6f6267441324a9d86a0b55e6fc148d2",
+        "timestamp": "2026-11-02T09:00:00Z",
+        "sid": 1000050,
+        "rev": 2,
+        "msg": "Traversal content detected",
+        "priority": 1,
+        "severity": "CRITICAL",
+        "classtype": "web-application-attack",
+        "src_ip": "10.0.0.5",
+        "src_port": 52133,
+        "dst_ip": "192.168.1.20",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "TCP-10.0.0.5:52133-192.168.1.20:80",
+        "first_seen": "2026-11-02T09:00:00Z",
+        "last_seen": "2026-11-02T09:00:00Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "Afb39bc2c622f4bc0a3b369324aaab908",
+        "timestamp": "2026-11-02T09:05:30Z",
+        "sid": 1000060,
+        "rev": 1,
+        "msg": "DNS query to suspicious domain",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": "trojan-activity",
+        "src_ip": "10.0.0.8",
+        "src_port": 53000,
+        "dst_ip": "8.8.8.8",
+        "dst_port": 53,
+        "protocol": "UDP",
+        "application_protocol": "DNS",
+        "flow_id": "UDP-10.0.0.8:53000-8.8.8.8:53",
+        "first_seen": "2026-11-02T09:05:30Z",
+        "last_seen": "2026-11-02T09:05:30Z",
+        "count": 1
+      }
+    }
+  ]
+}
