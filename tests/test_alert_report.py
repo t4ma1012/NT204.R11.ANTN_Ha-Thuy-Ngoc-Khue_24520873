@@ -1,8 +1,11 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from src.alert.alert_manager import AlertManager
 from src.alert.config import load_config
+from src.alert.repository import AlertRepository, create_repository
 
 TEST_DIR = Path(__file__).resolve().parents[1] / "TEST" / "BT4"
 
@@ -202,3 +205,48 @@ def test_tc08_event_outside_window_starts_new_group():
     ]
     assert groups[0]["alert_id"] != groups[1]["alert_id"]
     assert disabled_statuses == ["created"] * 4
+
+
+def test_tc09_repository_saves_and_reloads_alerts(tmp_path):
+    data = read_input("TC09")
+    config = load_config(overrides=data["config_overrides"])
+    storage_path = Path(config["storage"]["path"])
+    if not storage_path.is_absolute():
+        storage_path = TEST_DIR.parents[1] / storage_path
+    config["storage"] = {"type": "jsonl", "path": str(storage_path)}
+    storage_path.unlink(missing_ok=True)
+
+    manager = AlertManager(config, create_repository(config))
+    results = [manager.process(event) for event in data["detection_events"]]
+
+    # a fresh repository object reads back only from the file on disk
+    reloaded = create_repository(config).load_all()
+    write_output(
+        "TC09",
+        {
+            "statuses": [result["status"] for result in results],
+            "storage_path": data["config_overrides"]["storage"]["path"],
+            "reloaded_alerts": reloaded,
+        },
+    )
+
+    assert [result["status"] for result in results] == [
+        "created", "aggregated", "created", "filtered", "rejected",
+    ]
+    assert reloaded == list(manager.groups.values())
+    assert len(reloaded) == 2
+    for alert in reloaded:
+        assert REQUIRED_ALERT_FIELDS <= alert.keys()
+    sql_injection = reloaded[0]
+    assert sql_injection["count"] == 2
+    assert sql_injection["last_seen"] == "2026-11-02T17:00:20Z"
+    assert sql_injection["classtype"] == "web-application-attack"
+    assert len(storage_path.read_text(encoding="utf-8").splitlines()) == 2
+
+    # corrupt line in the file does not crash loading
+    broken = tmp_path / "alerts.jsonl"
+    broken.write_text(json.dumps(reloaded[1]) + "\n{not json\n", encoding="utf-8")
+    assert AlertRepository(broken).load_all() == [reloaded[1]]
+
+    with pytest.raises(ValueError):
+        create_repository({"storage": {"type": "mysql", "path": "x"}})

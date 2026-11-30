@@ -11,12 +11,19 @@ OPTIONAL_FIELDS = ("msg", "src_port", "dst_port", "application_protocol", "flow_
 class AlertManager:
     """Turns Detection Events from the Core Engine into normalized Alert Objects."""
 
-    def __init__(self, config=None):
+    def __init__(self, config=None, repository=None):
         self.config = config if config is not None else load_config()
+        self.repository = repository
         # aggregation key (sid, src_ip, dst_ip) -> newest alert group for that key
         self.groups = {}
 
     def process(self, event):
+        result = self.evaluate(event)
+        if self.repository is not None and "alert" in result:
+            self.repository.save(result["alert"])
+        return result
+
+    def evaluate(self, event):
         """Return {"status": created|partial|aggregated|filtered|rejected, ...}; never raises on bad input."""
         if not isinstance(event, dict):
             return {"status": "rejected", "reason": "event is not a JSON object"}
