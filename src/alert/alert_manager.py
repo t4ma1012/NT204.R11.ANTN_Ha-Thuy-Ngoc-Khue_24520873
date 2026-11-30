@@ -13,9 +13,11 @@ class AlertManager:
 
     def __init__(self, config=None):
         self.config = config if config is not None else load_config()
+        # aggregation key (sid, src_ip, dst_ip) -> newest alert group for that key
+        self.groups = {}
 
     def process(self, event):
-        """Return {"status": created|partial|rejected, ...}; never raises on bad input."""
+        """Return {"status": created|partial|aggregated|filtered|rejected, ...}; never raises on bad input."""
         if not isinstance(event, dict):
             return {"status": "rejected", "reason": "event is not a JSON object"}
 
@@ -31,6 +33,14 @@ class AlertManager:
         filter_reason = self.filter_reason(alert)
         if filter_reason:
             return {"status": "filtered", "reason": filter_reason, "sid": alert["sid"]}
+
+        group = self.find_group(alert)
+        if group is not None:
+            group["first_seen"] = min(group["first_seen"], alert["timestamp"])
+            group["last_seen"] = max(group["last_seen"], alert["timestamp"])
+            group["count"] += 1
+            return {"status": "aggregated", "alert": group}
+        self.groups[aggregation_key(alert)] = alert
 
         missing_optional = [field for field in OPTIONAL_FIELDS if event.get(field) is None]
         if missing_optional:
@@ -73,10 +83,27 @@ class AlertManager:
             return f"severity {alert['severity']} is below minimum {minimum}"
         return None
 
+    def find_group(self, alert):
+        """Existing group with the same key whose window (counted from first_seen) covers this alert."""
+        aggregation = self.config["aggregation"]
+        group = self.groups.get(aggregation_key(alert))
+        if not aggregation["enabled"] or group is None:
+            return None
+        gap = abs((parse_time(alert["timestamp"]) - parse_time(group["first_seen"])).total_seconds())
+        return group if gap <= aggregation["window_seconds"] else None
+
     def map_severity(self, priority):
         """Single place that turns rule priority into severity (mapping lives in config)."""
         mapping = self.config["severity_mapping"]
         return mapping.get(str(priority), self.config["default_severity"])
+
+
+def aggregation_key(alert):
+    return alert["sid"], alert["src_ip"], alert["dst_ip"]
+
+
+def parse_time(timestamp):
+    return datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
 
 
 def normalize_timestamp(value):

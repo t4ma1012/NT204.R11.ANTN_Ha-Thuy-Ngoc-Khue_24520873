@@ -123,3 +123,18 @@ def test_tc05_suppressed_sid_is_not_kept_as_alert():
     assert results[2]["reason"] == "sid 5000003 is suppressed"
     assert results[3]["reason"] == "src_ip 10.0.0.99 is ignored"
     assert all("alert" not in result for result in results[1:])
+
+
+def test_tc06_different_events_create_independent_alerts():
+    data = read_input("TC06")
+    manager = AlertManager(load_config(overrides=data["config_overrides"]))
+
+    results = [manager.process(event) for event in data["detection_events"]]
+    alerts = [result["alert"] for result in results]
+    write_output("TC06", {"results": results})
+
+    # each event differs from the first in exactly one key part: src_ip, sid, dst_ip
+    assert [result["status"] for result in results] == ["created"] * 4
+    assert len({alert["alert_id"] for alert in alerts}) == 4
+    assert all(alert["count"] == 1 for alert in alerts)
+    assert len(manager.groups) == 4

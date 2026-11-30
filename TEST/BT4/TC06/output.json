@@ -1,0 +1,96 @@
+{
+  "results": [
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "Abf1d143514914b89a424619d86514974",
+        "timestamp": "2026-11-02T14:00:00Z",
+        "sid": 6000001,
+        "rev": null,
+        "msg": "Web attack",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": null,
+        "src_ip": "10.0.0.5",
+        "src_port": 40001,
+        "dst_ip": "192.168.1.20",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F1",
+        "first_seen": "2026-11-02T14:00:00Z",
+        "last_seen": "2026-11-02T14:00:00Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "Afd821029a1df45eba56e677084746bf0",
+        "timestamp": "2026-11-02T14:00:10Z",
+        "sid": 6000001,
+        "rev": null,
+        "msg": "Web attack",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": null,
+        "src_ip": "10.0.0.6",
+        "src_port": 40002,
+        "dst_ip": "192.168.1.20",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F2",
+        "first_seen": "2026-11-02T14:00:10Z",
+        "last_seen": "2026-11-02T14:00:10Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "A955d2e4d54974806b21cf5b1180d6896",
+        "timestamp": "2026-11-02T14:00:20Z",
+        "sid": 6000002,
+        "rev": null,
+        "msg": "Other rule",
+        "priority": 3,
+        "severity": "MEDIUM",
+        "classtype": null,
+        "src_ip": "10.0.0.5",
+        "src_port": 40003,
+        "dst_ip": "192.168.1.20",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F3",
+        "first_seen": "2026-11-02T14:00:20Z",
+        "last_seen": "2026-11-02T14:00:20Z",
+        "count": 1
+      }
+    },
+    {
+      "status": "created",
+      "alert": {
+        "alert_id": "Aab4784850da24b5585199ecc79e4f38d",
+        "timestamp": "2026-11-02T14:00:30Z",
+        "sid": 6000001,
+        "rev": null,
+        "msg": "Web attack",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": null,
+        "src_ip": "10.0.0.5",
+        "src_port": 40004,
+        "dst_ip": "192.168.1.30",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F4",
+        "first_seen": "2026-11-02T14:00:30Z",
+        "last_seen": "2026-11-02T14:00:30Z",
+        "count": 1
+      }
+    }
+  ]
+}

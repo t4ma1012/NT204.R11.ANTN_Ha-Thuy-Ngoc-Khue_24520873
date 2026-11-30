@@ -1,0 +1,9 @@
+{
+  "config_overrides": {"aggregation": {"enabled": true, "window_seconds": 60}},
+  "detection_events": [
+    {"timestamp": "2026-11-02T14:00:00Z", "sid": 6000001, "msg": "Web attack", "priority": 2, "src_ip": "10.0.0.5", "src_port": 40001, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F1"},
+    {"timestamp": "2026-11-02T14:00:10Z", "sid": 6000001, "msg": "Web attack", "priority": 2, "src_ip": "10.0.0.6", "src_port": 40002, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F2"},
+    {"timestamp": "2026-11-02T14:00:20Z", "sid": 6000002, "msg": "Other rule", "priority": 3, "src_ip": "10.0.0.5", "src_port": 40003, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F3"},
+    {"timestamp": "2026-11-02T14:00:30Z", "sid": 6000001, "msg": "Web attack", "priority": 2, "src_ip": "10.0.0.5", "src_port": 40004, "dst_ip": "192.168.1.30", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F4"}
+  ]
+}
