@@ -1,0 +1,25 @@
+{
+  "config_overrides": {
+    "aggregation": {"enabled": true, "window_seconds": 60},
+    "storage": {"type": "jsonl", "path": "TEST/BT4/TC10/alerts.jsonl"}
+  },
+  "detection_events": [
+    {"timestamp": "2026-11-03T08:10:00Z", "sid": 10001, "msg": "Web shell upload", "priority": 1, "src_ip": "10.0.0.5", "src_port": 41001, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F1"},
+    {"timestamp": "2026-11-03T08:40:00Z", "sid": 10002, "msg": "SSH brute force", "priority": 2, "src_ip": "10.0.0.6", "src_port": 41002, "dst_ip": "192.168.1.20", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F2"},
+    {"timestamp": "2026-11-03T08:59:30Z", "sid": 10004, "msg": "ICMP sweep", "priority": 4, "src_ip": "10.0.0.8", "src_port": 41003, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F3"},
+    {"timestamp": "2026-11-03T09:00:20Z", "sid": 10004, "msg": "ICMP sweep", "priority": 4, "src_ip": "10.0.0.8", "src_port": 41004, "dst_ip": "192.168.1.20", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F4"},
+    {"timestamp": "2026-11-03T09:15:00Z", "sid": 10001, "msg": "Web shell upload", "priority": 1, "src_ip": "10.0.0.7", "src_port": 41005, "dst_ip": "192.168.1.30", "dst_port": 80, "protocol": "TCP", "application_protocol": "HTTP", "flow_id": "F5"},
+    {"timestamp": "2026-11-03T09:50:00Z", "sid": 10003, "msg": "DNS exfiltration", "priority": 3, "src_ip": "10.0.0.5", "src_port": 53001, "dst_ip": "8.8.8.8", "dst_port": 53, "protocol": "UDP", "application_protocol": "DNS", "flow_id": "F6"},
+    {"timestamp": "2026-11-03T10:30:00Z", "sid": 10002, "msg": "SSH brute force", "priority": 2, "src_ip": "10.0.0.5", "src_port": 41006, "dst_ip": "192.168.1.20", "dst_port": 22, "protocol": "TCP", "application_protocol": null, "flow_id": "F7"}
+  ],
+  "queries": [
+    {"name": "time only 09:00-10:00 (overlapping aggregated group included)", "criteria": {"from_time": "2026-11-03T09:00:00Z", "to_time": "2026-11-03T10:00:00Z"}, "expected_sids": [10004, 10001, 10003]},
+    {"name": "time + severity CRITICAL", "criteria": {"from_time": "2026-11-03T08:00:00Z", "to_time": "2026-11-03T11:00:00Z", "severity": "critical"}, "expected_sids": [10001, 10001]},
+    {"name": "time + SID 10002", "criteria": {"from_time": "2026-11-03T08:00:00Z", "to_time": "2026-11-03T11:00:00Z", "sid": "10002"}, "expected_sids": [10002, 10002]},
+    {"name": "time + src_ip 10.0.0.5", "criteria": {"from_time": "2026-11-03T08:00:00Z", "to_time": "2026-11-03T11:00:00Z", "src_ip": "10.0.0.5"}, "expected_sids": [10001, 10003, 10002]},
+    {"name": "time + dst_ip + severity HIGH", "criteria": {"from_time": "2026-11-03T09:00:00Z", "to_time": "2026-11-03T11:00:00Z", "dst_ip": "192.168.1.20", "severity": "HIGH"}, "expected_sids": [10002]},
+    {"name": "time + protocol UDP", "criteria": {"from_time": "2026-11-03T08:00:00Z", "to_time": "2026-11-03T11:00:00Z", "protocol": "udp"}, "expected_sids": [10003]},
+    {"name": "local time +07:00 (= 10:00-10:30 UTC, end inclusive)", "criteria": {"from_time": "2026-11-03T17:00:00+07:00", "to_time": "2026-11-03T17:30:00+07:00"}, "expected_sids": [10002]},
+    {"name": "period with no alerts", "criteria": {"from_time": "2026-11-04T00:00:00Z", "to_time": "2026-11-04T23:59:59Z"}, "expected_sids": []}
+  ]
+}

@@ -250,3 +250,38 @@ def test_tc09_repository_saves_and_reloads_alerts(tmp_path):
 
     with pytest.raises(ValueError):
         create_repository({"storage": {"type": "mysql", "path": "x"}})
+
+
+def build_repository(case, overrides):
+    """Process a case's detection events into a fresh JSONL store under TEST/BT4/<case>."""
+    config = load_config(overrides=overrides)
+    storage_path = TEST_DIR.parents[1] / config["storage"]["path"]
+    storage_path.unlink(missing_ok=True)
+    config["storage"] = {"type": "jsonl", "path": str(storage_path)}
+    repository = create_repository(config)
+    manager = AlertManager(config, repository)
+    for event in read_input(case)["detection_events"]:
+        manager.process(event)
+    return config, repository
+
+
+def test_tc10_query_by_time_and_other_criteria():
+    data = read_input("TC10")
+    _, repository = build_repository("TC10", data["config_overrides"])
+
+    answers = []
+    for query in data["queries"]:
+        found = repository.query(**query["criteria"])
+        answers.append(
+            {
+                "name": query["name"],
+                "criteria": query["criteria"],
+                "sids": [alert["sid"] for alert in found],
+                "alert_ids": [alert["alert_id"] for alert in found],
+            }
+        )
+    write_output("TC10", {"stored_alerts": len(repository.load_all()), "queries": answers})
+
+    assert len(repository.load_all()) == 6
+    for query, answer in zip(data["queries"], answers):
+        assert answer["sids"] == query["expected_sids"], query["name"]

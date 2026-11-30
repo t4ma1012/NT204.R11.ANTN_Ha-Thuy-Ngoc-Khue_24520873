@@ -1,0 +1,123 @@
+{
+  "stored_alerts": 6,
+  "queries": [
+    {
+      "name": "time only 09:00-10:00 (overlapping aggregated group included)",
+      "criteria": {
+        "from_time": "2026-11-03T09:00:00Z",
+        "to_time": "2026-11-03T10:00:00Z"
+      },
+      "sids": [
+        10004,
+        10001,
+        10003
+      ],
+      "alert_ids": [
+        "Aa683b77530b54e36b63f9349548a3a36",
+        "Af2383c0341a4453391c3c1148cf8b520",
+        "A417a53139f164f51baa344ec88018267"
+      ]
+    },
+    {
+      "name": "time + severity CRITICAL",
+      "criteria": {
+        "from_time": "2026-11-03T08:00:00Z",
+        "to_time": "2026-11-03T11:00:00Z",
+        "severity": "critical"
+      },
+      "sids": [
+        10001,
+        10001
+      ],
+      "alert_ids": [
+        "A7c1bd4d40ba74cb28e988a7817ec5213",
+        "Af2383c0341a4453391c3c1148cf8b520"
+      ]
+    },
+    {
+      "name": "time + SID 10002",
+      "criteria": {
+        "from_time": "2026-11-03T08:00:00Z",
+        "to_time": "2026-11-03T11:00:00Z",
+        "sid": "10002"
+      },
+      "sids": [
+        10002,
+        10002
+      ],
+      "alert_ids": [
+        "A73cd0e5f0173448fb5785ff107205903",
+        "A76f20f824f5f4415b993868164c424f0"
+      ]
+    },
+    {
+      "name": "time + src_ip 10.0.0.5",
+      "criteria": {
+        "from_time": "2026-11-03T08:00:00Z",
+        "to_time": "2026-11-03T11:00:00Z",
+        "src_ip": "10.0.0.5"
+      },
+      "sids": [
+        10001,
+        10003,
+        10002
+      ],
+      "alert_ids": [
+        "A7c1bd4d40ba74cb28e988a7817ec5213",
+        "A417a53139f164f51baa344ec88018267",
+        "A76f20f824f5f4415b993868164c424f0"
+      ]
+    },
+    {
+      "name": "time + dst_ip + severity HIGH",
+      "criteria": {
+        "from_time": "2026-11-03T09:00:00Z",
+        "to_time": "2026-11-03T11:00:00Z",
+        "dst_ip": "192.168.1.20",
+        "severity": "HIGH"
+      },
+      "sids": [
+        10002
+      ],
+      "alert_ids": [
+        "A76f20f824f5f4415b993868164c424f0"
+      ]
+    },
+    {
+      "name": "time + protocol UDP",
+      "criteria": {
+        "from_time": "2026-11-03T08:00:00Z",
+        "to_time": "2026-11-03T11:00:00Z",
+        "protocol": "udp"
+      },
+      "sids": [
+        10003
+      ],
+      "alert_ids": [
+        "A417a53139f164f51baa344ec88018267"
+      ]
+    },
+    {
+      "name": "local time +07:00 (= 10:00-10:30 UTC, end inclusive)",
+      "criteria": {
+        "from_time": "2026-11-03T17:00:00+07:00",
+        "to_time": "2026-11-03T17:30:00+07:00"
+      },
+      "sids": [
+        10002
+      ],
+      "alert_ids": [
+        "A76f20f824f5f4415b993868164c424f0"
+      ]
+    },
+    {
+      "name": "period with no alerts",
+      "criteria": {
+        "from_time": "2026-11-04T00:00:00Z",
+        "to_time": "2026-11-04T23:59:59Z"
+      },
+      "sids": [],
+      "alert_ids": []
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import json
 import os
 from pathlib import Path
 
+from src.alert.alert_manager import normalize_timestamp
+
 
 class AlertRepository:
     """Stores alerts as JSON Lines (one alert per line, keyed by alert_id)."""
@@ -35,6 +37,29 @@ class AlertRepository:
                 if isinstance(alert, dict) and "alert_id" in alert:
                     alerts.append(alert)
         return alerts
+
+    def query(self, from_time=None, to_time=None, **criteria):
+        """Alerts active in [from_time, to_time] that equal every given field
+        (severity, sid, src_ip, dst_ip, protocol), sorted by first_seen."""
+        start = normalize_timestamp(from_time) if from_time is not None else None
+        end = normalize_timestamp(to_time) if to_time is not None else None
+        criteria = {field: value for field, value in criteria.items() if value is not None}
+        if "sid" in criteria:
+            criteria["sid"] = int(criteria["sid"])
+        for field in ("severity", "protocol"):
+            if field in criteria:
+                criteria[field] = str(criteria[field]).upper()
+
+        matches = []
+        for alert in self.load_all():
+            # an aggregated alert counts if its [first_seen, last_seen] overlaps the period
+            if start is not None and alert["last_seen"] < start:
+                continue
+            if end is not None and alert["first_seen"] > end:
+                continue
+            if all(alert.get(field) == value for field, value in criteria.items()):
+                matches.append(alert)
+        return sorted(matches, key=lambda alert: alert["first_seen"])
 
 
 def create_repository(config):
