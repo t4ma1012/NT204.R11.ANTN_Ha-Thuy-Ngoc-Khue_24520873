@@ -31,4 +31,5 @@ python -m pytest -q tests\test_alert_report.py -k tc02
 - TC02: `1 passed`.
 - Toàn bộ pytest: `46 passed`, 6 cảnh báo deprecation từ Scapy.
 
-![TC02 result](result.png)
+![TC02 - chạy riêng](image.png)
+![TC02 - toàn bộ pytest](image-1.png)
