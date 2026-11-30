@@ -1,0 +1,46 @@
+IDS SECURITY REPORT
+Period: 2026-11-08T00:00:00Z -> 2026-11-08T23:59:59Z
+Total alerts: 8 | Total events: 10
+Critical: 2 | High: 3 | Medium: 2 | Low: 1
+Top SID: 14001 (2) | Top source: 10.0.0.5 (4) | Top destination: 192.168.1.20 (3)
+
+Top 3 SIDs
+  14001 Web shell upload                   alerts=2    events=4
+  14002 SSH brute force                    alerts=2    events=2
+  14003 DNS tunneling                      alerts=2    events=2
+
+Top 3 classtypes
+  attempted-admin                          alerts=3    events=3
+  web-application-attack                   alerts=2    events=4
+  trojan-activity                          alerts=2    events=2
+
+Top 3 source IPs
+  10.0.0.5                                 alerts=4    events=6
+  10.0.0.6                                 alerts=1    events=1
+  10.0.0.7                                 alerts=1    events=1
+
+Top 3 destination IPs
+  192.168.1.20                             alerts=3    events=5
+  192.168.1.30                             alerts=2    events=2
+  8.8.8.8                                  alerts=2    events=2
+
+Transport protocols
+  TCP                                      alerts=6    events=8
+  UDP                                      alerts=2    events=2
+
+Application protocols
+  unknown                                  alerts=3    events=3
+  HTTP                                     alerts=2    events=4
+  DNS                                      alerts=2    events=2
+  SMTP                                     alerts=1    events=1
+
+Alerts per hour
+  2026-11-08T08:00:00Z                     alerts=2    events=4
+  2026-11-08T09:00:00Z                     alerts=2    events=2
+  2026-11-08T10:00:00Z                     alerts=2    events=2
+  2026-11-08T11:00:00Z                     alerts=2    events=2
+
+Latest alerts
+  [HIGH] 2026-11-08T11:30:00Z sid=14005 10.0.0.5:40010 -> 192.168.1.20:22 TCP count=1 Admin panel access
+  [LOW] 2026-11-08T11:00:00Z sid=14004 10.0.0.9:40009 -> 192.168.1.25:25 TCP/SMTP count=1 SMTP relay probe
+  [MEDIUM] 2026-11-08T10:05:00Z sid=14003 10.0.0.8:40008 -> 8.8.8.8:53 UDP/DNS count=1 DNS tunneling

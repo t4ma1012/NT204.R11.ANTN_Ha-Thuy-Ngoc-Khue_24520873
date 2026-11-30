@@ -1,5 +1,10 @@
-from src.alert.alert_manager import normalize_timestamp
-from src.alert.config import SEVERITY_LEVELS
+import argparse
+import json
+from pathlib import Path
+
+from src.alert.alert_manager import format_alert, normalize_timestamp
+from src.alert.config import SEVERITY_LEVELS, load_config
+from src.alert.repository import create_repository
 
 
 class ReportGenerator:
@@ -37,6 +42,7 @@ class ReportGenerator:
             "by_protocol": rank(alerts, "protocol"),
             "by_application_protocol": rank(alerts, "application_protocol"),
             "alerts_per_hour": per_hour(alerts),
+            "latest_alerts": sorted(alerts, key=lambda alert: alert["last_seen"], reverse=True)[: self.top_n],
         }
 
 
@@ -62,3 +68,78 @@ def rank(alerts, field):
         entry["alerts"] += 1
         entry["events"] += alert["count"]
     return sorted(stats.values(), key=lambda e: (-e["alerts"], -e["events"], str(e[field])))
+
+
+def to_text(report):
+    """Human-readable report built only from the JSON report, so both always agree."""
+    period = report["period"]
+    severity = report["severity_distribution"]
+    lines = [
+        "IDS SECURITY REPORT",
+        f"Period: {period['from'] or '*'} -> {period['to'] or '*'}",
+        f"Total alerts: {report['total_alerts']} | Total events: {report['total_events']}",
+        " | ".join(f"{level.title()}: {count}" for level, count in severity.items()),
+    ]
+    headline = []
+    for title, key, field in (
+        ("Top SID", "top_sids", "sid"),
+        ("Top source", "top_src_ips", "src_ip"),
+        ("Top destination", "top_dst_ips", "dst_ip"),
+    ):
+        if report[key]:
+            headline.append(f"{title}: {report[key][0][field]} ({report[key][0]['alerts']})")
+    if headline:
+        lines.append(" | ".join(headline))
+
+    sections = (
+        (f"Top {report['top_n']} SIDs", "top_sids", "sid"),
+        (f"Top {report['top_n']} classtypes", "top_classtypes", "classtype"),
+        (f"Top {report['top_n']} source IPs", "top_src_ips", "src_ip"),
+        (f"Top {report['top_n']} destination IPs", "top_dst_ips", "dst_ip"),
+        ("Transport protocols", "by_protocol", "protocol"),
+        ("Application protocols", "by_application_protocol", "application_protocol"),
+        ("Alerts per hour", "alerts_per_hour", "hour"),
+    )
+    for title, key, field in sections:
+        lines += ["", title]
+        for entry in report[key]:
+            label = f"{entry[field]} {entry['msg']}" if key == "top_sids" else str(entry[field])
+            lines.append(f"  {label:<40} alerts={entry['alerts']:<4} events={entry['events']}")
+        if not report[key]:
+            lines.append("  (no data)")
+
+    lines += ["", "Latest alerts"]
+    lines += [f"  {format_alert(alert)}" for alert in report["latest_alerts"]] or ["  (no data)"]
+    return "\n".join(lines) + "\n"
+
+
+def write_report(report, text_path, json_path):
+    for path in (Path(text_path), Path(json_path)):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    Path(text_path).write_text(to_text(report), encoding="utf-8")
+    Path(json_path).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate an IDS alert report from the Alert Repository")
+    parser.add_argument("--from", dest="from_time", help="period start, ISO-8601 (default: all)")
+    parser.add_argument("--to", dest="to_time", help="period end, ISO-8601 (default: all)")
+    parser.add_argument("--config", help="config file (default: config/alert_report.json)")
+    parser.add_argument("--storage", help="override storage path from the config")
+    parser.add_argument("--text", default="output/report.txt", help="human-readable report file")
+    parser.add_argument("--json", default="output/report.json", help="machine-readable report file")
+    args = parser.parse_args()
+
+    config = load_config(args.config)
+    if args.storage:
+        config["storage"]["path"] = args.storage
+    report = ReportGenerator(create_repository(config), config["report"]["top_n"]).generate(
+        args.from_time, args.to_time
+    )
+    write_report(report, args.text, args.json)
+    print(to_text(report), end="")
+    print(f"\n[INFO] Text report: {args.text}\n[INFO] JSON report: {args.json}")
+
+
+if __name__ == "__main__":
+    main()

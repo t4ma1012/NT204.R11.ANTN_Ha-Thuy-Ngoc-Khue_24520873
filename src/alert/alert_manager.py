@@ -122,3 +122,15 @@ def normalize_timestamp(value):
         if moment.tzinfo is None:
             moment = moment.replace(tzinfo=timezone.utc)
     return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def format_alert(alert):
+    """One-line console/file form of an alert."""
+    protocol = alert["protocol"]
+    if alert.get("application_protocol"):
+        protocol += "/" + alert["application_protocol"]
+    return (
+        f"[{alert['severity']}] {alert['last_seen']} sid={alert['sid']} "
+        f"{alert['src_ip']}:{alert.get('src_port')} -> {alert['dst_ip']}:{alert.get('dst_port')} "
+        f"{protocol} count={alert['count']} {alert.get('msg') or ''}".rstrip()
+    )

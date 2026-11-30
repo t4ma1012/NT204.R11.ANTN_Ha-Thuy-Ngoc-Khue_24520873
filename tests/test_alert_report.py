@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from src.alert.alert_manager import AlertManager
+from src.alert.alert_manager import AlertManager, format_alert
 from src.alert.config import load_config
 from src.alert.repository import AlertRepository, create_repository
-from src.report.report_generator import ReportGenerator
+from src.report.report_generator import ReportGenerator, to_text, write_report
 
 TEST_DIR = Path(__file__).resolve().parents[1] / "TEST" / "BT4"
 
@@ -353,3 +353,39 @@ def test_tc13_protocol_and_time_statistics():
     assert as_rows(report["alerts_per_hour"], "hour") == expected["alerts_per_hour"]
     for breakdown in ("by_protocol", "by_application_protocol", "alerts_per_hour"):
         assert sum(entry["alerts"] for entry in report[breakdown]) == report["total_alerts"]
+
+
+def test_tc14_report_output_text_and_json_are_consistent():
+    data = read_input("TC14")
+    config, repository = build_repository("TC14", data["config_overrides"])
+    generator = ReportGenerator(repository, config["report"]["top_n"])
+    report = generator.generate(data["period"]["from"], data["period"]["to"])
+
+    text_path = TEST_DIR / "TC14" / "report.txt"
+    json_path = TEST_DIR / "TC14" / "report.json"
+    write_report(report, text_path, json_path)
+    text = text_path.read_text(encoding="utf-8")
+    saved = json.loads(json_path.read_text(encoding="utf-8"))
+
+    # human-readable header matches expected numbers
+    assert text.splitlines()[:5] == data["expected_text_lines"]
+    # JSON file round-trips and the text is rebuilt from it identically
+    assert saved == report
+    assert to_text(saved) == text
+    # report numbers agree with the repository contents for the same period
+    stored = repository.query(data["period"]["from"], data["period"]["to"])
+    assert saved["total_alerts"] == len(stored) == 8
+    assert saved["total_events"] == sum(alert["count"] for alert in stored) == 10
+    assert len(repository.load_all()) == 9  # one alert on 2026-11-09 is outside the period
+    for section in ("Top 3 SIDs", "Top 3 classtypes", "Top 3 source IPs", "Top 3 destination IPs",
+                    "Transport protocols", "Application protocols", "Alerts per hour", "Latest alerts"):
+        assert section in text
+    assert "  " + format_alert(saved["latest_alerts"][0]) in text
+    assert format_alert(saved["latest_alerts"][0]) == (
+        "[HIGH] 2026-11-08T11:30:00Z sid=14005 10.0.0.5:40010 -> 192.168.1.20:22 "
+        "TCP count=1 Admin panel access"
+    )
+
+    empty_text = to_text(generator.generate("2026-12-01T00:00:00Z", "2026-12-01T23:59:59Z"))
+    assert "Total alerts: 0 | Total events: 0" in empty_text
+    assert "(no data)" in empty_text

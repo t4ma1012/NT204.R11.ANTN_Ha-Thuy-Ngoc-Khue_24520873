@@ -173,6 +173,68 @@
         "alerts": 2,
         "events": 2
       }
+    ],
+    "latest_alerts": [
+      {
+        "alert_id": "Ad3f0c30fb868462da816e93ac12543b9",
+        "timestamp": "2026-11-06T11:10:00Z",
+        "sid": 12005,
+        "rev": null,
+        "msg": "Unclassified rule",
+        "priority": 4,
+        "severity": "LOW",
+        "classtype": null,
+        "src_ip": "10.0.0.8",
+        "src_port": 40014,
+        "dst_ip": "192.168.1.20",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F14",
+        "first_seen": "2026-11-06T11:10:00Z",
+        "last_seen": "2026-11-06T11:10:00Z",
+        "count": 1
+      },
+      {
+        "alert_id": "Ad75a3f0baff64b9180c50590d57f062d",
+        "timestamp": "2026-11-06T11:00:00Z",
+        "sid": 12004,
+        "rev": null,
+        "msg": "Directory traversal",
+        "priority": 3,
+        "severity": "MEDIUM",
+        "classtype": "web-application-attack",
+        "src_ip": "10.0.0.5",
+        "src_port": 40013,
+        "dst_ip": "192.168.1.40",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F13",
+        "first_seen": "2026-11-06T11:00:00Z",
+        "last_seen": "2026-11-06T11:00:00Z",
+        "count": 1
+      },
+      {
+        "alert_id": "Adb121122f17846de8c6c6e3c23ac7470",
+        "timestamp": "2026-11-06T10:20:00Z",
+        "sid": 12003,
+        "rev": null,
+        "msg": "Trojan beacon",
+        "priority": 2,
+        "severity": "HIGH",
+        "classtype": "trojan-activity",
+        "src_ip": "10.0.0.6",
+        "src_port": 40012,
+        "dst_ip": "192.168.1.30",
+        "dst_port": 80,
+        "protocol": "TCP",
+        "application_protocol": "HTTP",
+        "flow_id": "F12",
+        "first_seen": "2026-11-06T10:20:00Z",
+        "last_seen": "2026-11-06T10:20:00Z",
+        "count": 1
+      }
     ]
   }
 }
