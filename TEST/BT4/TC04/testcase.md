@@ -35,4 +35,6 @@ python -m pytest -q tests\test_alert_report.py -k tc04
 Với cấu hình mặc định cả 4 event đều `created`. Kết quả lưu trong `output.json`.
 
 - TC04: `1 passed`.
+![alt text](image.png)
 - Toàn bộ pytest: `48 passed`, 6 cảnh báo deprecation từ Scapy.
+![alt text](image-1.png)
