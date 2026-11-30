@@ -1,0 +1,9 @@
+{
+  "config_overrides": {"aggregation": {"enabled": true, "window_seconds": 60}},
+  "detection_events": [
+    {"timestamp": "2026-11-02T16:00:00Z", "sid": 8000001, "msg": "Port scan", "priority": 3, "src_ip": "10.0.0.9", "src_port": 60001, "dst_ip": "192.168.1.40", "dst_port": 21, "protocol": "TCP", "application_protocol": "FTP", "flow_id": "F1"},
+    {"timestamp": "2026-11-02T16:01:00Z", "sid": 8000001, "msg": "Port scan", "priority": 3, "src_ip": "10.0.0.9", "src_port": 60002, "dst_ip": "192.168.1.40", "dst_port": 22, "protocol": "TCP", "application_protocol": "SSH", "flow_id": "F2"},
+    {"timestamp": "2026-11-02T16:01:01Z", "sid": 8000001, "msg": "Port scan", "priority": 3, "src_ip": "10.0.0.9", "src_port": 60003, "dst_ip": "192.168.1.40", "dst_port": 23, "protocol": "TCP", "application_protocol": "TELNET", "flow_id": "F3"},
+    {"timestamp": "2026-11-02T16:01:30Z", "sid": 8000001, "msg": "Port scan", "priority": 3, "src_ip": "10.0.0.9", "src_port": 60004, "dst_ip": "192.168.1.40", "dst_port": 25, "protocol": "TCP", "application_protocol": "SMTP", "flow_id": "F4"}
+  ]
+}

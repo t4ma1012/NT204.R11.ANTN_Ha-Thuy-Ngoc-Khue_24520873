@@ -1,0 +1,56 @@
+{
+  "statuses": [
+    "created",
+    "aggregated",
+    "created",
+    "aggregated"
+  ],
+  "alert_groups": [
+    {
+      "alert_id": "A8458c6d5551549439ff1669a8bf72dd8",
+      "timestamp": "2026-11-02T16:00:00Z",
+      "sid": 8000001,
+      "rev": null,
+      "msg": "Port scan",
+      "priority": 3,
+      "severity": "MEDIUM",
+      "classtype": null,
+      "src_ip": "10.0.0.9",
+      "src_port": 60001,
+      "dst_ip": "192.168.1.40",
+      "dst_port": 21,
+      "protocol": "TCP",
+      "application_protocol": "FTP",
+      "flow_id": "F1",
+      "first_seen": "2026-11-02T16:00:00Z",
+      "last_seen": "2026-11-02T16:01:00Z",
+      "count": 2
+    },
+    {
+      "alert_id": "A9a2abf237c9349d08689ed5f89564e82",
+      "timestamp": "2026-11-02T16:01:01Z",
+      "sid": 8000001,
+      "rev": null,
+      "msg": "Port scan",
+      "priority": 3,
+      "severity": "MEDIUM",
+      "classtype": null,
+      "src_ip": "10.0.0.9",
+      "src_port": 60003,
+      "dst_ip": "192.168.1.40",
+      "dst_port": 23,
+      "protocol": "TCP",
+      "application_protocol": "TELNET",
+      "flow_id": "F3",
+      "first_seen": "2026-11-02T16:01:01Z",
+      "last_seen": "2026-11-02T16:01:30Z",
+      "count": 2
+    }
+  ],
+  "statuses_with_aggregation_disabled": [
+    "created",
+    "created",
+    "created",
+    "created"
+  ]
+}

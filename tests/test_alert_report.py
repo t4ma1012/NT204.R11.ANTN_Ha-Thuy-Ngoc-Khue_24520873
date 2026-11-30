@@ -162,3 +162,43 @@ def test_tc07_repeated_events_in_window_are_aggregated():
     assert brute_force["last_seen"] == "2026-11-02T15:01:00Z"
     assert results[1]["alert"]["alert_id"] == results[0]["alert"]["alert_id"]
     assert manager.groups[(7000099, "10.0.0.8", "192.168.1.25")]["count"] == 1
+
+
+def unique_alerts(results):
+    alerts = {}
+    for result in results:
+        if "alert" in result:
+            alerts[result["alert"]["alert_id"]] = result["alert"]
+    return list(alerts.values())
+
+
+def test_tc08_event_outside_window_starts_new_group():
+    data = read_input("TC08")
+    events = data["detection_events"]
+    manager = AlertManager(load_config(overrides=data["config_overrides"]))
+
+    results = [manager.process(event) for event in events]
+    groups = unique_alerts(results)
+    disabled = AlertManager(
+        load_config(overrides={"aggregation": {"enabled": False, "window_seconds": 60}})
+    )
+    disabled_statuses = [disabled.process(event)["status"] for event in events]
+    write_output(
+        "TC08",
+        {
+            "statuses": [result["status"] for result in results],
+            "alert_groups": groups,
+            "statuses_with_aggregation_disabled": disabled_statuses,
+        },
+    )
+
+    # 16:01:00 is exactly 60s after first_seen (inside), 16:01:01 is 61s (outside)
+    assert [result["status"] for result in results] == [
+        "created", "aggregated", "created", "aggregated",
+    ]
+    assert [(g["first_seen"], g["last_seen"], g["count"]) for g in groups] == [
+        ("2026-11-02T16:00:00Z", "2026-11-02T16:01:00Z", 2),
+        ("2026-11-02T16:01:01Z", "2026-11-02T16:01:30Z", 2),
+    ]
+    assert groups[0]["alert_id"] != groups[1]["alert_id"]
+    assert disabled_statuses == ["created"] * 4
